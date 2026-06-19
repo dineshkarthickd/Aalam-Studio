@@ -75,10 +75,10 @@ export const Contact = () => {
         <div className="min-h-screen bg-background text-foreground">
             <Navbar />
 
-            <main className="pt-24 pb-20">
+            <main className="pt-16 md:pt-20 pb-12 md:pb-16">
                 <div className="container mx-auto px-4">
                     <div className="text-center max-w-3xl mx-auto mb-16">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
+                        <h1 className="text-3xl md:text-4xl font-bold mb-6">Contact Us</h1>
                         <p className="text-xl text-muted-foreground">
                             We'd love to hear from you. Fill out the form below to get in touch.
                         </p>
@@ -87,7 +87,7 @@ export const Contact = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
                         {/* Contact Info */}
                         <div className="space-y-8">
-                            <div className="glass-panel p-8 bg-white/40 border-white/60">
+                            <div className="glass-panel p-6 md:p-8 bg-white/40 border-white/60">
                                 <h3 className="text-2xl font-bold mb-6 text-slate-900">Get in Touch</h3>
                                 <div className="space-y-6">
                                     <div className="flex items-start gap-4">
@@ -128,7 +128,7 @@ export const Contact = () => {
                             </div>
 
                             {/* Map */}
-                            <div className="glass-panel p-2 h-[300px] overflow-hidden border-white/60">
+                            <div className="glass-panel p-2 min-h-[300px] overflow-hidden border-white/60">
                                 <iframe
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15707.95475225129!2d77.510000!3d10.450000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba9bf5c1e5717ad%3A0x768f14227914619d!2sPalani%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
                                     width="100%"
@@ -142,7 +142,7 @@ export const Contact = () => {
                         </div>
 
                         {/* Form */}
-                        <div className="glass-panel p-8 bg-white/40 border-white/60">
+                        <div className="glass-panel p-6 md:p-8 bg-white/40 border-white/60">
                             {success ? (
                                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                                     <div className="w-16 h-16 bg-green-500/20 text-green-600 rounded-full flex items-center justify-center mb-6 shadow-sm">

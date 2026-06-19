@@ -40,7 +40,7 @@ export const Navbar = () => {
                     // Dynamic styles based on page/scroll - MOVED TO PARENT NAV for full width
                     isScrolledState
                         ? "bg-white/75 backdrop-blur-md border-b border-white/20 shadow-sm py-3"
-                        : "bg-transparent py-4 md:py-6"
+                        : "bg-transparent py-3 md:py-5"
                 )}
             >
                 <div className={clsx(
@@ -52,7 +52,7 @@ export const Navbar = () => {
                     </Link>
 
                     {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-8">
+                    <div className="hidden md:flex items-center gap-6">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.path}
@@ -68,7 +68,7 @@ export const Navbar = () => {
                             </Link>
                         ))}
                         <Link to="/contact" className="bg-slate-900 hover:bg-black text-white px-6 py-2 rounded-full text-sm font-medium flex items-center gap-2 transition-all shadow-lg hover:shadow-slate-900/20 active:scale-95">
-                            <span className="text-lg">📞</span> Book Now
+                            <span className="text-base">📞</span> Book Now
                         </Link>
                     </div>
 
