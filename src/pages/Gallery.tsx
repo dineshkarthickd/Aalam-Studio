@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getOptimizedCloudinaryUrl } from '../utils/image';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { Play } from 'lucide-react';
@@ -31,10 +32,10 @@ const Gallery = () => {
         <div className="min-h-screen bg-background text-foreground">
             <Navbar />
 
-            <main className="pt-24 pb-20">
+            <main className="pt-16 md:pt-20 pb-12 md:pb-16">
                 <div className="container mx-auto px-4">
                     <div className="text-center max-w-3xl mx-auto mb-16">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900">Our Collection</h1>
+                        <h1 className="text-3xl md:text-4xl font-bold mb-6 text-slate-900">Our Collection</h1>
                         <p className="text-xl text-slate-600">
                             A curated collection of our finest moments captured through the lens.
                         </p>
@@ -45,7 +46,7 @@ const Gallery = () => {
                             {/* Videos Skeleton */}
                             <div className="space-y-6">
                                 <Skeleton className="h-8 w-48" />
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <Skeleton className="aspect-video rounded-2xl w-full" />
                                     <Skeleton className="aspect-video rounded-2xl w-full" />
                                 </div>
@@ -65,10 +66,10 @@ const Gallery = () => {
                             {/* Videos Section */}
                             {videos.length > 0 && (
                                 <div className="mb-20">
-                                    <h2 className="text-2xl font-bold mb-8 flex items-center gap-2 text-slate-900">
-                                        <Play className="w-6 h-6 text-slate-900" /> Cinematic Films
+                                    <h2 className="text-xl font-bold mb-6 flex items-center gap-2 text-slate-900">
+                                        <Play className="w-5 h-5 text-slate-900" /> Cinematic Films
                                     </h2>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         {videos.map((video) => (
                                             <div key={video.id} className="glass-panel p-2 group relative rounded-3xl overflow-hidden cursor-pointer bg-white/40 border-white/50">
                                                 <div className="aspect-video rounded-2xl overflow-hidden relative">
@@ -95,16 +96,16 @@ const Gallery = () => {
                             {/* Photos Grid */}
                             {photos.length > 0 && (
                                 <div>
-                                    <h2 className="text-2xl font-bold mb-8 text-slate-900">Latest Captures</h2>
+                                    <h2 className="text-xl font-bold mb-6 text-slate-900">Latest Captures</h2>
                                     <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
                                         {photos.map((photo) => (
                                             <div key={photo.id} className="break-inside-avoid rounded-2xl overflow-hidden group relative shadow-lg hover:shadow-xl transition-all duration-500">
                                                 <img
-                                                    src={photo.url}
+                                                    src={getOptimizedCloudinaryUrl(photo.url, 800)}
                                                     alt={photo.title}
-                                                    className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700 select-none touch-none"
-                                                    style={{ WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
                                                     loading="lazy"
+                                                    className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700 select-none touch-pan-y"
+                                                    style={{ WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
                                                     draggable={false}
                                                     onContextMenu={(e) => e.preventDefault()}
                                                 />

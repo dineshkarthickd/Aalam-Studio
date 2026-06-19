@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getOptimizedCloudinaryUrl } from '../../utils/image';
 import { getLatestGalleryItems, type GalleryItem } from '../../services/db';
 import { Skeleton } from '../ui/Skeleton';
 import { Link } from 'react-router-dom';
@@ -50,7 +51,7 @@ export const HomeGallery = () => {
         <section id="gallery" className="py-20 bg-white">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-16 max-w-2xl mx-auto">
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 tracking-tight">Our Collection</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold mb-6 text-slate-900 tracking-tight">Our Collection</h2>
                     <p className="text-lg text-slate-600 leading-relaxed">
                         A curated collection of our finest moments captured through the lens.
                     </p>
@@ -63,7 +64,7 @@ export const HomeGallery = () => {
                             <Play className="fill-slate-900 text-slate-900 w-5 h-5" />
                             <h3 className="text-xl font-bold text-slate-900">Cinematic Films</h3>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {videos.map((item) => (
                                 <div key={item.id} className="relative rounded-2xl overflow-hidden aspect-video group cursor-pointer shadow-lg brightness-95 hover:brightness-100 transition-all">
                                     <video
@@ -92,16 +93,16 @@ export const HomeGallery = () => {
                 {/* Photos Section */}
                 {photos.length > 0 && (
                     <div className="mb-12">
-                        <h3 className="text-xl font-bold text-slate-900 mb-6">Latest Captures</h3>
+                        <h3 className="text-lg font-bold text-slate-900 mb-4">Latest Captures</h3>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {photos.slice(0, 8).map((item) => (
                                 <div key={item.id} className="relative rounded-xl overflow-hidden aspect-[3/4] group cursor-pointer shadow-md hover:shadow-xl transition-all hover:-translate-y-1">
                                     <img
-                                        src={item.url}
+                                        src={getOptimizedCloudinaryUrl(item.url, 600)}
                                         alt={item.title}
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 select-none touch-none"
-                                        style={{ WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
                                         loading="lazy"
+                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 select-none touch-pan-y"
+                                        style={{ WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
                                         draggable={false}
                                         onContextMenu={(e) => e.preventDefault()}
                                     />
